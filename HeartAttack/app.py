@@ -1,18 +1,21 @@
 import streamlit as st
 import pandas as pd
 import joblib
+import os
+
+# Get the folder where app.py is located
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Load saved model, scaler, and expected columns
-model = joblib.load("KNN_heart.pkl")
-scaler = joblib.load("scaler.pkl")
-expected_columns = joblib.load("columns.pkl")
+model = joblib.load(os.path.join(BASE_DIR, "KNN_heart.pkl"))
+scaler = joblib.load(os.path.join(BASE_DIR, "scaler.pkl"))
+expected_columns = joblib.load(os.path.join(BASE_DIR, "columns.pkl"))
 
 # Page title
 st.title("❤️ Heart Disease Prediction")
 st.markdown(
     "Provide the following details to check the predicted risk of heart disease:"
 )
-
 # -----------------------------
 # User Input
 # -----------------------------
